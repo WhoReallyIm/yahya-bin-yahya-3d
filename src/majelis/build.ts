@@ -372,14 +372,23 @@ function scrolls(B: Builder, x: number, y0: number, z: number): void {
 }
 
 function prayerMat(B: Builder, x: number, z: number, yaw: number, pal: number): void {
-  const pals: [V3, V3][] = [[C.red, C.gold], [C.teal, C.cream], [[0.7, 0.4, 0.12], C.indigo], [C.indigo, C.gold], [[0.45, 0.12, 0.2], C.cream]];
+  // palet tenun/tanah yang kalem: cokelat tua, terakota redup, hijau zaitun gelap
+  const pals: [V3, V3][] = [
+    [[0.36, 0.2, 0.12], [0.56, 0.4, 0.24]],
+    [[0.5, 0.24, 0.16], [0.66, 0.5, 0.32]],
+    [[0.28, 0.3, 0.14], [0.5, 0.44, 0.26]],
+    [[0.4, 0.26, 0.15], [0.6, 0.36, 0.22]],
+    [[0.32, 0.22, 0.13], [0.46, 0.34, 0.2]],
+  ];
   const [a, b] = pals[pal % pals.length];
   const c = Math.cos(yaw), s = Math.sin(yaw);
-  const R = (dx: number, dz: number): V3 => [x + dx * c - dz * s, 0.014, z + dx * s + dz * c];
-  const hw = 0.5, hd = 0.38;
-  B.grid(R(-hw, -hd), R(hw, -hd), R(hw, hd), R(-hw, hd), b, [0, 1, 0], 0.4);
-  B.grid(R(-hw + 0.05, -hd + 0.05), R(hw - 0.05, -hd + 0.05), R(hw - 0.05, hd - 0.05), R(-hw + 0.05, hd - 0.05), a, [0, 1, 0], 0.4);
-  B.quad([R(-0.1, -0.1)[0], 0.017, R(-0.1, -0.1)[2]], [R(0.1, -0.1)[0], 0.017, R(0.1, -0.1)[2]], [R(0.1, 0.1)[0], 0.017, R(0.1, 0.1)[2]], [R(-0.1, 0.1)[0], 0.017, R(-0.1, 0.1)[2]], b, [0, 1, 0]);
+  const Y0 = 0.034; // +0.02 di atas lantai tikar, lapisan atas bertingkat agar tidak ada bidang sebidang
+  const R = (dx: number, dz: number, y: number): V3 => [x + dx * c - dz * s, y, z + dx * s + dz * c];
+  const hw = 0.5, hd = 0.38, th = 0.014;
+  // badan sajadah setebal th (sisi vertikal + permukaan)
+  B.box([x, Y0 - th / 2 + 0.002, z], [hw * 2, th, hd * 2], b, [0, -yaw, 0], 0.4);
+  B.grid(R(-hw + 0.05, -hd + 0.05, Y0 + 0.006), R(hw - 0.05, -hd + 0.05, Y0 + 0.006), R(hw - 0.05, hd - 0.05, Y0 + 0.006), R(-hw + 0.05, hd - 0.05, Y0 + 0.006), a, [0, 1, 0], 0.4);
+  B.quad(R(-0.1, -0.1, Y0 + 0.012), R(0.1, -0.1, Y0 + 0.012), R(0.1, 0.1, Y0 + 0.012), R(-0.1, 0.1, Y0 + 0.012), b, [0, 1, 0]);
 }
 
 // ───────────────────────── serambi ─────────────────────────

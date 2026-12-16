@@ -1,0 +1,36 @@
+name: Uji gambar (still)
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Nomor frame, dipisah spasi (0-2009)"
+        default: "100 750 1450"
+      scale:
+        description: "Skala (1 = 1080x1920, 0.5 = 540x960)"
+        default: "0.5"
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Pustaka sistem untuk Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 libatk-bridge2.0-0 libpango-1.0-0 libcairo2
+      - run: npm install --no-audit --no-fund
+      - run: npm run cek
+      - name: Render still (WebGL2 lewat ANGLE + SwiftShader)
+        run: |
+          mkdir -p out/stills
+          for f in ${{ inputs.frames }}; do
+            npx remotion still src/index.ts Majelis out/stills/frame-$f.png --frame=$f --scale=${{ inputs.scale }}
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still-uji
+          path: out/stills/*.png
