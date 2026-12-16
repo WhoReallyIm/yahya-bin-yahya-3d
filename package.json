@@ -1,0 +1,28 @@
+{
+  "name": "majelis-yahya-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kisah Imam Yahya bin Yahya al-Laitsi: kartun 2D di dunia 3D WebGL2, Remotion 1080x1920 30fps 2010 frame, tanpa teks dan tanpa audio.",
+  "scripts": {
+    "cek": "node scripts/cek.mjs",
+    "tipe": "tsc -p .",
+    "stills": "node scripts/stills.mjs",
+    "sheet": "node scripts/sheet.mjs",
+    "video": "node scripts/video.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Majelis out/majelis.mp4",
+    "render:potongan": "remotion render src/index.ts Majelis"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.50.0",
+    "typescript": "^5.6.0"
+  }
+}
